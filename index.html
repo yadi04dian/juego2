@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INFINITE WARFARE — Next-Gen Shooter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/menu.css" />
+  <link rel="stylesheet" href="css/hud.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  CANVAS DE FONDO (estrellas / partículas)       -->
+<!-- ═══════════════════════════════════════════════ -->
+<canvas id="bgCanvas"></canvas>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  PANTALLA DE CARGA                              -->
+<!-- ═══════════════════════════════════════════════ -->
+<div id="loadingScreen">
+  <div class="load-inner">
+    <div class="load-ring"></div>
+    <div class="load-ring2"></div>
+    <div class="load-logo">
+      <span class="logo-infinite">INFINITE</span>
+      <span class="logo-war">WARFARE</span>
+    </div>
+    <div class="load-bar-wrap">
+      <div class="load-bar" id="loadBar"></div>
+    </div>
+    <p class="load-status" id="loadStatus">INICIALIZANDO SISTEMAS...</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  MENÚ PRINCIPAL                                 -->
+<!-- ═══════════════════════════════════════════════ -->
+<div id="mainMenu" class="screen hidden">
+
+  <!-- Fondo holográfico animado -->
+  <div class="menu-bg">
+    <div class="holo-grid"></div>
+    <div class="scan-line"></div>
+    <div class="vignette"></div>
+  </div>
+
+  <!-- Logo principal -->
+  <header class="menu-header">
+    <div class="header-line-top"></div>
+    <div class="logo-wrap">
+      <div class="logo-glow-ring"></div>
+      <h1 class="main-logo">
+        <span class="logo-top">INFINITE</span>
+        <span class="logo-bottom">WARFARE</span>
+        <span class="logo-sub">UNSC · CLASSIFIED · ALPHA DIVISION</span>
+      </h1>
+    </div>
+    <div class="header-line-bot"></div>
+  </header>
+
+  <!-- Navegación principal -->
+  <nav class="main-nav">
+    <button class="nav-btn" data-action="play" data-sfx="click">
+      <span class="btn-bg"></span>
+      <span class="btn-icon">▶</span>
+      <span class="btn-label">JUGAR</span>
+      <span class="btn-sub">CAMPAÑA</span>
+      <span class="btn-glow"></span>
+    </button>
+    <button class="nav-btn" data-action="multiplayer" data-sfx="click">
+      <span class="btn-bg"></span>
+      <span class="btn-icon">⊞</span>
+      <span class="btn-label">MULTIJUGADOR</span>
+      <span class="btn-sub">EN LÍNEA</span>
+      <span class="btn-glow"></span>
+    </button>
+    <button class="nav-btn" data-action="customize" data-sfx="click">
+      <span class="btn-bg"></span>
+      <span class="btn-icon">◈</span>
+      <span class="btn-label">PERSONALIZAR</span>
+      <span class="btn-sub">EQUIPAMIENTO</span>
+      <span class="btn-glow"></span>
+    </button>
+    <button class="nav-btn" data-action="weapons" data-sfx="click">
+      <span class="btn-bg"></span>
+      <span class="btn-icon">⊛</span>
+      <span class="btn-label">ARMERÍA</span>
+      <span class="btn-sub">ARSENAL COMPLETO</span>
+      <span class="btn-glow"></span>
+    </button>
+    <button class="nav-btn" data-action="options" data-sfx="click">
+      <span class="btn-bg"></span>
+      <span class="btn-icon">⚙</span>
+      <span class="btn-label">OPCIONES</span>
+      <span class="btn-sub">CONFIGURACIÓN</span>
+      <span class="btn-glow"></span>
+    </button>
+    <button class="nav-btn nav-exit" data-action="exitGame" data-sfx="click">
+      <span class="btn-bg"></span>
+      <span class="btn-icon">✕</span>
+      <span class="btn-label">SALIR</span>
+      <span class="btn-sub">CERRAR SESIÓN</span>
+      <span class="btn-glow"></span>
+    </button>
+  </nav>
+
+  <!-- Info de versión -->
+  <footer class="menu-footer">
+    <span>v2.4.1 BUILD 3071</span>
+    <span>UNSC CLASSIFIED</span>
+    <span>© 2074 INFINITY CORP</span>
+  </footer>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  SELECCIÓN DE PERSONAJE                         -->
+<!-- ═══════════════════════════════════════════════ -->
+<div id="characterSelect" class="screen hidden">
+  <div class="screen-header">
+    <button class="back-btn" data-back="mainMenu">← REGRESAR</button>
+    <h2 class="screen-title">SELECCIONAR <span>SPARTAN</span></h2>
+    <p class="screen-sub">ELIGE TU SUPERSOLDADO</p>
+  </div>
+
+  <div class="char-stage">
+    <div class="char-viewer">
+      <canvas id="charCanvas"></canvas>
+      <div class="char-holoring"></div>
+      <div class="char-scanlines"></div>
+    </div>
+
+    <div class="char-list" id="charList"></div>
+
+    <div class="char-info" id="charInfo">
+      <h3 class="char-name" id="charName">SPARTAN-117</h3>
+      <p class="char-class" id="charClass">CLASE: ASSAULTER</p>
+      <div class="stats-grid" id="statsGrid"></div>
+      <button class="select-btn" id="selectCharBtn">SELECCIONAR</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  PANTALLA DE PERSONALIZACIÓN                    -->
+<!-- ═══════════════════════════════════════════════ -->
+<div id="customizeScreen" class="screen hidden">
+  <div class="screen-header">
+    <button class="back-btn" data-back="mainMenu">← REGRESAR</button>
+    <h2 class="screen-title">PERSONALIZACIÓN <span>DE EQUIPO</span></h2>
+  </div>
+
+  <div class="customize-layout">
+    <div class="customize-preview">
+      <canvas id="customCanvas"></canvas>
+      <div class="holoring-anim"></div>
+    </div>
+    <div class="customize-panels" id="customizePanels"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  ARMERÍA                                        -->
+<!-- ═══════════════════════════════════════════════ -->
+<div id="weaponsScreen" class="screen hidden">
+  <div class="screen-header">
+    <button class="back-btn" data-back="mainMenu">← REGRESAR</button>
+    <h2 class="screen-title">ARMERÍA <span>UNSC</span></h2>
+    <p class="screen-sub">ARSENAL CLASIFICADO</p>
+  </div>
+
+  <div class="weapons-grid" id="weaponsGrid"></div>
+
+  <div class="weapon-detail" id="weaponDetail">
+    <h3 id="wepName">—</h3>
+    <p id="wepClass">—</p>
+    <div class="wep-stats" id="wepStats"></div>
+    <div class="wep-model" id="wepModel"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  SELECCIÓN DE MAPA                              -->
+<!-- ═══════════════════════════════════════════════ -->
+<div id="mapSelect" class="screen hidden">
+  <div class="screen-header">
+    <button class="back-btn" data-back="mainMenu">← REGRESAR</button>
+    <h2 class="screen-title">ZONAS <span>DE COMBATE</span></h2>
+  </div>
+  <div class="maps-grid" id="mapsGrid"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  OPCIONES                                       -->
+<!-- ═══════════════════════════════════════════════ -->
+<div id="optionsScreen" class="screen hidden">
+  <div class="screen-header">
+    <button class="back-btn" data-back="mainMenu">← REGRESAR</button>
+    <h2 class="screen-title">OPCIONES <span>DEL SISTEMA</span></h2>
+  </div>
+  <div class="options-layout" id="optionsLayout"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  JUEGO PRINCIPAL (CANVAS)                       -->
+<!-- ═══════════════════════════════════════════════ -->
+<div id="gameScreen" class="screen hidden">
+
+  <!-- HUD ─────────────────────────────────────── -->
+  <div id="hud">
+
+    <!-- Top-left: vida / escudo -->
+    <div class="hud-topleft">
+      <div class="hud-shield">
+        <div class="hud-label">ESCUDO</div>
+        <div class="hud-bar-wrap">
+          <div class="hud-bar shield-bar" id="shieldBar"></div>
+        </div>
+        <span class="hud-val" id="shieldVal">100</span>
+      </div>
+      <div class="hud-health">
+        <div class="hud-label">VIDA</div>
+        <div class="hud-bar-wrap">
+          <div class="hud-bar health-bar" id="healthBar"></div>
+        </div>
+        <span class="hud-val" id="healthVal">100</span>
+      </div>
+    </div>
+
+    <!-- Top-center: score / timer -->
+    <div class="hud-topcenter">
+      <div class="hud-score" id="hudScore">0</div>
+      <div class="hud-timer" id="hudTimer">05:00</div>
+      <div class="hud-kills">BAJAS: <span id="hudKills">0</span></div>
+    </div>
+
+    <!-- Top-right: minimapa -->
+    <div class="hud-topright">
+      <canvas id="minimap" width="160" height="160"></canvas>
+      <div class="minimap-ring"></div>
+      <div class="minimap-label">RADAR</div>
+    </div>
+
+    <!-- Bottom-left: habilidades -->
+    <div class="hud-botleft">
+      <div class="ability-slot active" id="abilityGrenade" title="Granada [G]">
+        <span class="ab-icon">💥</span>
+        <span class="ab-label">G</span>
+        <div class="ab-cooldown" id="cdGrenade"></div>
+      </div>
+      <div class="ability-slot" id="abilityBoost" title="Impulso [Q]">
+        <span class="ab-icon">⚡</span>
+        <span class="ab-label">Q</span>
+        <div class="ab-cooldown" id="cdBoost"></div>
+      </div>
+      <div class="ability-slot" id="abilityShield" title="Escudo [E]">
+        <span class="ab-icon">🛡</span>
+        <span class="ab-label">E</span>
+        <div class="ab-cooldown" id="cdShield"></div>
+      </div>
+    </div>
+
+    <!-- Bottom-center: arma actual -->
+    <div class="hud-botcenter">
+      <div class="ammo-display">
+        <span class="ammo-cur" id="ammoCur">30</span>
+        <span class="ammo-sep">/</span>
+        <span class="ammo-res" id="ammoRes">120</span>
+      </div>
+      <div class="weapon-name-hud" id="weaponNameHud">ASSAULT RIFLE</div>
+      <div class="reload-hint" id="reloadHint">[ R ] RECARGAR</div>
+    </div>
+
+    <!-- Bottom-right: armas equipadas -->
+    <div class="hud-botright">
+      <div class="eq-weapon active" id="eqW1">
+        <span class="eq-icon">🔫</span>
+        <span class="eq-num">1</span>
+      </div>
+      <div class="eq-weapon" id="eqW2">
+        <span class="eq-icon">⚔️</span>
+        <span class="eq-num">2</span>
+      </div>
+    </div>
+
+    <!-- Crosshair -->
+    <div class="crosshair" id="crosshair">
+      <div class="ch-top"></div>
+      <div class="ch-bottom"></div>
+      <div class="ch-left"></div>
+      <div class="ch-right"></div>
+      <div class="ch-dot"></div>
+    </div>
+
+    <!-- Hit marker -->
+    <div class="hit-marker hidden" id="hitMarker">✕</div>
+
+    <!-- Mensaje de daño / kill -->
+    <div class="kill-feed" id="killFeed"></div>
+
+    <!-- Alerta de escudo bajo -->
+    <div class="low-shield-alert hidden" id="lowShieldAlert">⚠ ESCUDO CRÍTICO</div>
+
+  </div><!-- /hud -->
+
+  <!-- Canvas del juego -->
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- Overlay de pausa -->
+  <div class="pause-overlay hidden" id="pauseOverlay">
+    <div class="pause-box">
+      <h2>PAUSA</h2>
+      <button class="pause-btn" id="resumeBtn">CONTINUAR</button>
+      <button class="pause-btn" id="pauseOptionsBtn">OPCIONES</button>
+      <button class="pause-btn" id="pauseExitBtn">MENÚ PRINCIPAL</button>
+    </div>
+  </div>
+
+  <!-- Game Over -->
+  <div class="gameover-overlay hidden" id="gameoverOverlay">
+    <div class="gameover-box">
+      <div class="go-title" id="goTitle">MISIÓN FALLIDA</div>
+      <div class="go-score">PUNTUACIÓN FINAL: <span id="goScore">0</span></div>
+      <div class="go-kills">BAJAS: <span id="goKills">0</span></div>
+      <button class="pause-btn" id="goRetryBtn">REINTENTAR</button>
+      <button class="pause-btn" id="goMenuBtn">MENÚ PRINCIPAL</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  SCRIPTS                                        -->
+<!-- ═══════════════════════════════════════════════ -->
+<script src="js/main.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/maps.js"></script>
+<script src="js/weapons.js"></script>
+<script src="js/enemies.js"></script>
+<script src="js/player.js"></script>
+<script src="js/game.js"></script>
+
+</body>
+</html>
